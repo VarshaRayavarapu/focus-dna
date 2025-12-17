@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Focus DNA Fix</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <div class="header">
+        <div>
+          <h1 class="title">Focus DNA Fix 🧬</h1>
+          <p class="subtitle">Answer 2 questions. Get your Focus DNA type + a custom fix.</p>
+        </div>
+        <div class="badge">✨ Personalized focus plan</div>
+      </div>
+
+      <div class="hr"></div>
+
+      <form action="/result" method="POST">
+        <label>When do you feel most focused?</label>
+        <select name="time_pref" required>
+          <option value="">-- Select one --</option>
+          <option value="Morning">Morning</option>
+          <option value="Afternoon">Afternoon</option>
+          <option value="Night">Night</option>
+        </select>
+
+        <label style="margin-top:14px;">What distracts you the most?</label>
+        <select name="distract" required>
+          <option value="">-- Select one --</option>
+          <option value="Phone">Phone</option>
+          <option value="Thoughts">Thoughts</option>
+          <option value="Noise">Noise</option>
+          <option value="Fatigue">Fatigue</option>
+          <option value="Hunger">Hunger</option>
+          <option value="People">People</option>
+        </select>
+
+        <div style="margin-top:18px;">
+          <button class="btn" type="submit">Reveal My Focus DNA</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

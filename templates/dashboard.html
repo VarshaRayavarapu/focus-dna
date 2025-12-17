@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Focus DNA Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="page">
+    <div class="card">
+
+      <div class="header">
+        <div>
+          <h1 class="title">📊 Distraction Dashboard</h1>
+          <p class="subtitle">See your biggest distraction patterns.</p>
+        </div>
+        <div class="badge">🔥 Insights</div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="section-title">🔥 Top Distractions (Overall)</div>
+      <table class="table">
+        <thead>
+          <tr><th>Distraction</th><th style="width:140px;">Count</th></tr>
+        </thead>
+        <tbody>
+          {% for row in top_overall %}
+          <tr>
+            <td>{{ row["distraction"] }}</td>
+            <td>{{ row["count"] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="section-title" style="margin-top:18px;">🧬 Distractions by Focus DNA</div>
+      <table class="table">
+        <thead>
+          <tr><th>DNA</th><th>Distraction</th><th style="width:140px;">Count</th></tr>
+        </thead>
+        <tbody>
+          {% for row in by_dna %}
+          <tr>
+            <td>{{ row["dna"] }}</td>
+            <td>{{ row["distraction"] }}</td>
+            <td>{{ row["count"] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="section-title" style="margin-top:18px;">🕒 Recent Logs</div>
+      <table class="table">
+        <thead>
+          <tr><th style="width:230px;">Time</th><th style="width:160px;">DNA</th><th>Distraction</th></tr>
+        </thead>
+        <tbody>
+          {% for row in recent %}
+          <tr>
+            <td>{{ row["timestamp"] }}</td>
+            <td>{{ row["dna"] }}</td>
+            <td>{{ row["distraction"] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="links" style="margin-top:14px;">
+        <a href="/">← Retake Test</a>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

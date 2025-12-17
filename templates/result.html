@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Your Focus DNA</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="page">
+    <div class="card">
+
+      <div class="header">
+        <div>
+          <h1 class="title">Your Focus DNA 🧬</h1>
+          <div class="dna">{{ result.dna }}</div>
+          <p class="subtitle">Based on how you work, think, and start tasks</p>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="section-title">📊 Focus Profile Breakdown</div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th style="width:120px;">Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for k, v in result.scores.items() %}
+          <tr {% if k == result.dna %}class="highlight"{% endif %}>
+            <td>{{ k }}</td>
+            <td>{{ v }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="section-title">🛠 Your Focus Prescription</div>
+      <div class="prescription">
+        {{ result.prescription }}
+      </div>
+
+      <div class="section-title" style="margin-top:18px;">✅ Start Today</div>
+      <ul>
+        <li>Choose ONE task only</li>
+        <li>Apply your prescription above</li>
+        <li>Work for 15–25 minutes without switching</li>
+      </ul>
+
+      <div class="links" style="margin-top:16px;">
+        <a href="/">← Retake the Focus DNA Test</a>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
